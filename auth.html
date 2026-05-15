@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyResume Auth</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <section class="auth-container">
+
+    <!-- LEFT PANEL -->
+    <div class="auth-left">
+
+      <div>
+        <div class="auth-logo">
+          MyResume
+        </div>
+
+        <div class="auth-badge">
+          Minimal • Modern • ATS Friendly
+        </div>
+
+        <h1>
+          Build resumes
+          that actually
+          get interviews.
+        </h1>
+
+        <p>
+          Create elegant, recruiter-friendly resumes with modern templates,
+          AI powered suggestions and instant PDF downloads.
+        </p>
+      </div>
+
+
+      <div class="auth-preview-card">
+
+        <div class="auth-preview-header"></div>
+
+        <div class="auth-preview-line long"></div>
+        <div class="auth-preview-line"></div>
+        <div class="auth-preview-line short"></div>
+
+        <div class="auth-preview-section"></div>
+
+        <div class="auth-preview-line"></div>
+        <div class="auth-preview-line long"></div>
+
+      </div>
+
+    </div>
+
+
+    <!-- RIGHT PANEL -->
+    <div class="auth-right">
+
+      <div class="auth-card">
+
+        <div class="auth-tabs">
+          <button class="tab-btn active" id="signupTab">
+            Sign Up
+          </button>
+
+          <button class="tab-btn" id="signinTab">
+            Sign In
+          </button>
+        </div>
+
+
+        <!-- SIGN UP -->
+        <form class="auth-form" id="signupForm">
+
+          <h2>Create Account</h2>
+
+          <p>
+            Start building professional resumes in minutes.
+          </p>
+
+          <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Enter your full name" />
+          </div>
+
+          <div class="input-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="Enter your email" />
+          </div>
+
+          <div class="input-group">
+            <label>Password</label>
+            <input type="password" placeholder="Minimum 6 characters" />
+          </div>
+
+          <div class="input-group">
+            <label>Confirm Password</label>
+            <input type="password" placeholder="Re-enter password" />
+          </div>
+
+          <button type="submit" class="primary-btn full-width auth-btn">
+            Start Building
+          </button>
+
+        </form>
+
+
+        <!-- SIGN IN -->
+        <form class="auth-form hidden" id="signinForm">
+
+          <h2>Welcome Back</h2>
+
+          <p>
+            Continue building your professional resume.
+          </p>
+
+          <div class="input-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="Enter your email" />
+          </div>
+
+          <div class="input-group">
+            <label>Password</label>
+            <input type="password" placeholder="Enter your password" />
+          </div>
+
+          <button type="submit" class="primary-btn full-width auth-btn">
+            Continue
+          </button>
+
+        </form>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
