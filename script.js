@@ -15,7 +15,7 @@ buildBtn.addEventListener('click', () => {
 
 }
 
-// BUILDER INPUTS
+// BUILDER INPUTS ---------------------------------------------------------------------------------------------------------
 
 const fullName = document.getElementById('fullName');
 const email = document.getElementById('email');
@@ -27,6 +27,7 @@ const previewEmail = document.getElementById('previewEmail');
 const previewPhone = document.getElementById('previewPhone');
 const previewSummary = document.getElementById('previewSummary');
 
+// Local Storage func ---------------------------------------------------------------------------------------------------------
 
 function updatePreview() {
 
@@ -38,17 +39,8 @@ function updatePreview() {
     previewSummary.innerText = summary.value || 'Your professional summary will appear here.';
 
   }
-
-
-  localStorage.setItem('resumeData', JSON.stringify({
-    fullName: fullName.value,
-    email: email.value,
-    phone: phone.value,
-    summary: summary.value
-  }));
-
+  saveResumeData();
 }
-
 
 if(fullName) {
 
@@ -59,24 +51,120 @@ summary.addEventListener('input', updatePreview);
 
 }
 
+function saveResumeData() {
 
-// LOAD SAVED DATA
+  const education = [];
+  const experience = [];
+  const skills = [];
+  const projects = [];
+  const certifications = [];
+  const languages = [];
 
-const savedData = JSON.parse(localStorage.getItem('resumeData'));
 
-if(savedData && fullName) {
+  // EDUCATION ------------------------------------------------
 
-  fullName.value = savedData.fullName || '';
-  email.value = savedData.email || '';
-  phone.value = savedData.phone || '';
-  summary.value = savedData.summary || '';
+  document.querySelectorAll('.dynamic-card').forEach(card => {
 
-  updatePreview();
+    if(card.querySelector('.eduCollege')) {
+
+      education.push({
+        college: card.querySelector('.eduCollege').value,
+        degree: card.querySelector('.eduDegree').value,
+        year: card.querySelector('.eduYear').value
+      });
+
+    }
+
+  });
+
+
+  // EXPERIENCE ------------------------------------------------
+
+  document.querySelectorAll('.dynamic-card').forEach(card => {
+
+    if(card.querySelector('.expCompany')) {
+
+      experience.push({
+        company: card.querySelector('.expCompany').value,
+        role: card.querySelector('.expRole').value,
+        duration: card.querySelector('.expDuration').value,
+        description: card.querySelector('.expDescription').value
+      });
+
+    }
+
+  });
+
+
+  // SKILLS ------------------------------------------------
+
+  document.querySelectorAll('.skillInput').forEach(skill => {
+
+    skills.push(skill.value);
+
+  });
+
+
+  // PROJECTS ------------------------------------------------
+
+  document.querySelectorAll('.project-card').forEach(card => {
+
+    projects.push({
+      title: card.querySelector('.projectTitle').value,
+      stack: card.querySelector('.projectStack').value,
+      description: card.querySelector('.projectDescription').value
+    });
+
+  });
+
+
+  // CERTIFICATIONS    --------------------------------------------
+
+  document.querySelectorAll('.certificationInput').forEach(cert => {
+
+    certifications.push(cert.value);
+
+  });
+
+
+  // LANGUAGES   --------------------------------------------
+
+  document.querySelectorAll('.languageInput').forEach(language => {
+
+    languages.push(language.value);
+
+  });
+
+
+  const data = {
+
+    personal: {
+      fullName: fullName.value,
+      email: email.value,
+      phone: phone.value,
+      linkedin: linkedin.value,
+      summary: summary.value
+    },
+
+    education,
+    experience,
+    skills,
+    projects,
+    certifications,
+    languages
+
+  };
+
+
+  localStorage.setItem(
+    'resumeData',
+    JSON.stringify(data)
+  );
 
 }
 
 
-// EDUCATION SECTION
+// EDUCATION SECTION    -------------------------------------------------------------------------------
 
 const educationContainer = document.getElementById('educationContainer');
 const addEducationBtn = document.getElementById('addEducationBtn');
@@ -155,6 +243,7 @@ function renderEducationPreview() {
     }
 
   });
+  saveResumeData();
 
 }
 
@@ -247,6 +336,7 @@ function renderExperiencePreview() {
     }
 
   });
+  saveResumeData();
 
 }
 
@@ -278,6 +368,7 @@ function renderSkillsPreview() {
     skill.addEventListener('input', renderSkillsPreview);
 
   });
+  saveResumeData();
 
 }
 
@@ -365,7 +456,7 @@ function renderProjectsPreview() {
     description.addEventListener('input', renderProjectsPreview);
 
   });
-
+  saveResumeData();
 }
 
 
@@ -442,6 +533,7 @@ function renderCertificationsPreview() {
     cert.addEventListener('input', renderCertificationsPreview);
 
   });
+  saveResumeData();
 
 }
 
@@ -516,6 +608,7 @@ function renderLanguagesPreview() {
     language.addEventListener('input', renderLanguagesPreview);
 
   });
+  saveResumeData();
 
 }
 
@@ -554,6 +647,130 @@ addLanguageBtn.addEventListener('click', () => {
 });
 
 }
+
+}
+
+// RESTORE SAVED DATA
+
+const savedResume = JSON.parse(
+  localStorage.getItem('resumeData')
+);
+
+
+if(savedResume) {
+
+  // PERSONAL
+
+  fullName.value = savedResume.personal.fullName || '';
+  email.value = savedResume.personal.email || '';
+  phone.value = savedResume.personal.phone || '';
+  linkedin.value = savedResume.personal.linkedin || '';
+  summary.value = savedResume.personal.summary || '';
+
+  updatePreview();
+
+
+  // EDUCATION
+
+  savedResume.education.forEach(item => {
+
+    addEducationBtn.click();
+
+    const cards = educationContainer.querySelectorAll('.dynamic-card');
+
+    const latest = cards[cards.length - 1];
+
+    latest.querySelector('.eduCollege').value = item.college;
+    latest.querySelector('.eduDegree').value = item.degree;
+    latest.querySelector('.eduYear').value = item.year;
+
+  });
+
+  renderEducationPreview();
+
+
+  // EXPERIENCE
+
+  savedResume.experience.forEach(item => {
+
+    addExperienceBtn.click();
+
+    const cards = experienceContainer.querySelectorAll('.dynamic-card');
+
+    const latest = cards[cards.length - 1];
+
+    latest.querySelector('.expCompany').value = item.company;
+    latest.querySelector('.expRole').value = item.role;
+    latest.querySelector('.expDuration').value = item.duration;
+    latest.querySelector('.expDescription').value = item.description;
+
+  });
+
+  renderExperiencePreview();
+
+
+  // SKILLS
+
+  savedResume.skills.forEach(skill => {
+
+    addSkillBtn.click();
+
+    const skills = skillsContainer.querySelectorAll('.skillInput');
+
+    skills[skills.length - 1].value = skill;
+
+  });
+
+  renderSkillsPreview();
+
+
+  // PROJECTS
+
+  savedResume.projects.forEach(project => {
+
+    addProjectBtn.click();
+
+    const cards = projectsContainer.querySelectorAll('.project-card');
+
+    const latest = cards[cards.length - 1];
+
+    latest.querySelector('.projectTitle').value = project.title;
+    latest.querySelector('.projectStack').value = project.stack;
+    latest.querySelector('.projectDescription').value = project.description;
+
+  });
+
+  renderProjectsPreview();
+
+
+  // CERTIFICATIONS
+
+  savedResume.certifications.forEach(cert => {
+
+    addCertificationBtn.click();
+
+    const certs = certificationsContainer.querySelectorAll('.certificationInput');
+
+    certs[certs.length - 1].value = cert;
+
+  });
+
+  renderCertificationsPreview();
+
+
+  // LANGUAGES
+
+  savedResume.languages.forEach(language => {
+
+    addLanguageBtn.click();
+
+    const languages = languagesContainer.querySelectorAll('.languageInput');
+
+    languages[languages.length - 1].value = language;
+
+  });
+
+  renderLanguagesPreview();
 
 }
 
