@@ -502,3 +502,20 @@ html {
   }
 
 }
+
+
+/*--------------------------------small changes--------------------------------*/
+
+.preview-item {
+  margin-bottom: 24px;
+}
+
+.preview-item h4 {
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+.preview-item p {
+  color: #555;
+  line-height: 1.7;
+}

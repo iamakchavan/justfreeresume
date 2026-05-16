@@ -90,24 +90,71 @@ addEducationBtn.addEventListener('click', () => {
 
   card.innerHTML = `
 
-    <input type="text" placeholder="College / University">
-    <input type="text" placeholder="Degree">
-    <input type="text" placeholder="Year">
+  <input type="text" class="eduCollege" placeholder="College / University">
 
-    <button class="remove-btn">
-      Remove
-    </button>
+  <input type="text" class="eduDegree" placeholder="Degree">
 
-  `;
+  <input type="text" class="eduYear" placeholder="Year">
 
+  <button class="remove-btn">
+    Remove
+  </button>
+
+`;
   educationContainer.appendChild(card);
 
+    renderEducationPreview();
 
   card.querySelector('.remove-btn').addEventListener('click', () => {
     card.remove();
+    renderEducationPreview();
   });
 
 });
+
+}
+
+function renderEducationPreview() {
+
+  const previewEducation = document.getElementById('previewEducation');
+
+  previewEducation.innerHTML = '';
+
+  const educationCards = document.querySelectorAll('.dynamic-card');
+
+  educationCards.forEach(card => {
+
+    const college = card.querySelector('.eduCollege');
+    const degree = card.querySelector('.eduDegree');
+    const year = card.querySelector('.eduYear');
+
+    if(college && degree && year) {
+
+      const div = document.createElement('div');
+
+      div.classList.add('preview-item');
+
+      div.innerHTML = `
+      
+        <h4>${degree.value || 'Degree'}</h4>
+
+        <p>
+          ${college.value || 'College'} • ${year.value || 'Year'}
+        </p>
+
+      `;
+
+      previewEducation.appendChild(div);
+
+
+
+      college.addEventListener('input', renderEducationPreview);
+      degree.addEventListener('input', renderEducationPreview);
+      year.addEventListener('input', renderEducationPreview);
+
+    }
+
+  });
 
 }
 
@@ -126,26 +173,82 @@ addExperienceBtn.addEventListener('click', () => {
 
   card.innerHTML = `
 
-    <input type="text" placeholder="Company Name">
-    <input type="text" placeholder="Role">
-    <input type="text" placeholder="Duration">
+  <input type="text" class="expCompany" placeholder="Company Name">
 
-    <textarea placeholder="Describe your work"></textarea>
+  <input type="text" class="expRole" placeholder="Role">
 
-    <button class="remove-btn">
-      Remove
-    </button>
+  <input type="text" class="expDuration" placeholder="Duration">
 
-  `;
+  <textarea class="expDescription" placeholder="Describe your work"></textarea>
+
+  <button class="remove-btn">
+    Remove
+  </button>
+
+`;
 
   experienceContainer.appendChild(card);
 
-
+  
+  renderExperiencePreview();
   card.querySelector('.remove-btn').addEventListener('click', () => {
     card.remove();
+    renderExperiencePreview();
   });
 
 });
+
+function renderExperiencePreview() {
+
+  const previewExperience = document.getElementById('previewExperience');
+
+  previewExperience.innerHTML = '';
+
+  const experienceCards = document.querySelectorAll('.dynamic-card');
+
+  experienceCards.forEach(card => {
+
+    const company = card.querySelector('.expCompany');
+    const role = card.querySelector('.expRole');
+    const duration = card.querySelector('.expDuration');
+    const description = card.querySelector('.expDescription');
+
+    if(company && role && duration && description) {
+
+      const div = document.createElement('div');
+
+      div.classList.add('preview-item');
+
+      div.innerHTML = `
+
+        <h4>
+          ${role.value || 'Role'}
+        </h4>
+
+        <p>
+          ${company.value || 'Company'} • ${duration.value || 'Duration'}
+        </p>
+
+        <p>
+          ${description.value || 'Description'}
+        </p>
+
+      `;
+
+      previewExperience.appendChild(div);
+
+
+
+      company.addEventListener('input', renderExperiencePreview);
+      role.addEventListener('input', renderExperiencePreview);
+      duration.addEventListener('input', renderExperiencePreview);
+      description.addEventListener('input', renderExperiencePreview);
+
+    }
+
+  });
+
+}
 
 }
 
