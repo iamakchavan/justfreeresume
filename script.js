@@ -1,11 +1,3 @@
-const SUPABASE_URL = 'https://ysxwlbmlvmypabgvrnbk.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlzeHdsYm1sdm15cGFiZ3ZybmJrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg4MzAwOTAsImV4cCI6MjA5NDQwNjA5MH0.bSXMqnqXthU8kbPijDki5bjsxVaif8jF7FiDHwEEDt4';
-
-const client = supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_ANON_KEY
-);
-
 
 console.log("MyResume Initialized");
 
@@ -23,107 +15,138 @@ buildBtn.addEventListener('click', () => {
 
 }
 
+// BUILDER INPUTS
 
-// AUTH TOGGLE
+const fullName = document.getElementById('fullName');
+const email = document.getElementById('email');
+const phone = document.getElementById('phone');
+const summary = document.getElementById('summary');
 
-const signupTab = document.getElementById('signupTab');
-const signinTab = document.getElementById('signinTab');
-
-const signupForm = document.getElementById('signupForm');
-const signinForm = document.getElementById('signinForm');
-
-if(signupTab && signinTab) {
-
-signupTab.addEventListener('click', () => {
-
-    signupTab.classList.add('active');
-    signinTab.classList.remove('active');
-
-    signupForm.classList.remove('hidden');
-    signinForm.classList.add('hidden');
-
-});
-
-signinTab.addEventListener('click', () => {
-
-    signinTab.classList.add('active');
-    signupTab.classList.remove('active');
-
-    signinForm.classList.remove('hidden');
-    signupForm.classList.add('hidden');
-
-});
-
-// SIGN UP
-
-if(signupForm) {
-
-signupForm.addEventListener('submit', async (e) => {
-
-    e.preventDefault();
-
-    const name = document.getElementById('signupName').value;
-    const email = document.getElementById('signupEmail').value;
-    const password = document.getElementById('signupPassword').value;
+const previewName = document.getElementById('previewName');
+const previewEmail = document.getElementById('previewEmail');
+const previewPhone = document.getElementById('previewPhone');
+const previewSummary = document.getElementById('previewSummary');
 
 
-    const { data, error } = await client.auth.signUp({
-        email,
-        password,
-        options: {
-            data: {
-                full_name: name
-            }
-        }
-    });
+function updatePreview() {
+
+  if(previewName) {
+
+    previewName.innerText = fullName.value || 'Your Name';
+    previewEmail.innerText = email.value || 'Email';
+    previewPhone.innerText = phone.value || 'Phone';
+    previewSummary.innerText = summary.value || 'Your professional summary will appear here.';
+
+  }
 
 
-    if(error) {
-        alert(error.message);
-        return;
-    }
-
-
-    alert('Account created successfully');
-
-    window.location.href = 'index.html';
-
-});
+  localStorage.setItem('resumeData', JSON.stringify({
+    fullName: fullName.value,
+    email: email.value,
+    phone: phone.value,
+    summary: summary.value
+  }));
 
 }
 
-// SIGN IN
 
-if(signinForm) {
+if(fullName) {
 
-signinForm.addEventListener('submit', async (e) => {
+fullName.addEventListener('input', updatePreview);
+email.addEventListener('input', updatePreview);
+phone.addEventListener('input', updatePreview);
+summary.addEventListener('input', updatePreview);
 
-    e.preventDefault();
-
-    const email = document.getElementById('signinEmail').value;
-    const password = document.getElementById('signinPassword').value;
-
-
-    const { data, error } = await client.auth.signInWithPassword({
-        email,
-        password
-    });
+}
 
 
-    if(error) {
-        alert(error.message);
-        return;
-    }
+// LOAD SAVED DATA
+
+const savedData = JSON.parse(localStorage.getItem('resumeData'));
+
+if(savedData && fullName) {
+
+  fullName.value = savedData.fullName || '';
+  email.value = savedData.email || '';
+  phone.value = savedData.phone || '';
+  summary.value = savedData.summary || '';
+
+  updatePreview();
+
+}
 
 
-    alert('Login successful');
+// EDUCATION SECTION
 
-    window.location.href = 'index.html';
+const educationContainer = document.getElementById('educationContainer');
+const addEducationBtn = document.getElementById('addEducationBtn');
+
+if(addEducationBtn) {
+
+addEducationBtn.addEventListener('click', () => {
+
+  const card = document.createElement('div');
+  card.classList.add('dynamic-card');
+
+  card.innerHTML = `
+
+    <input type="text" placeholder="College / University">
+    <input type="text" placeholder="Degree">
+    <input type="text" placeholder="Year">
+
+    <button class="remove-btn">
+      Remove
+    </button>
+
+  `;
+
+  educationContainer.appendChild(card);
+
+
+  card.querySelector('.remove-btn').addEventListener('click', () => {
+    card.remove();
+  });
 
 });
 
 }
 
 
+// EXPERIENCE SECTION
+
+const experienceContainer = document.getElementById('experienceContainer');
+const addExperienceBtn = document.getElementById('addExperienceBtn');
+
+if(addExperienceBtn) {
+
+addExperienceBtn.addEventListener('click', () => {
+
+  const card = document.createElement('div');
+  card.classList.add('dynamic-card');
+
+  card.innerHTML = `
+
+    <input type="text" placeholder="Company Name">
+    <input type="text" placeholder="Role">
+    <input type="text" placeholder="Duration">
+
+    <textarea placeholder="Describe your work"></textarea>
+
+    <button class="remove-btn">
+      Remove
+    </button>
+
+  `;
+
+  experienceContainer.appendChild(card);
+
+
+  card.querySelector('.remove-btn').addEventListener('click', () => {
+    card.remove();
+  });
+
+});
 
 }
+
+

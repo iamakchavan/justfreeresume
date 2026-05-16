@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Resume Builder | MyResume</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<section class="builder-container">
+
+  <!-- LEFT SIDE -->
+  <div class="builder-left">
+
+    <div class="builder-header">
+      <h1>Build Your Resume</h1>
+      <p>Your resume stays in your browser.</p>
+    </div>
+
+
+    <!-- PERSONAL DETAILS -->
+    <div class="builder-section">
+      <h2>Personal Details</h2>
+
+      <input type="text" id="fullName" placeholder="Full Name">
+      <input type="email" id="email" placeholder="Email Address">
+      <input type="text" id="phone" placeholder="Phone Number">
+      <input type="text" id="linkedin" placeholder="LinkedIn Profile">
+
+      <textarea id="summary" placeholder="Professional Summary"></textarea>
+    </div>
+
+
+    <!-- EDUCATION -->
+    <div class="builder-section">
+
+      <div class="section-top">
+        <h2>Education</h2>
+
+        <button class="add-btn" id="addEducationBtn">
+          + Add
+        </button>
+      </div>
+
+      <div id="educationContainer"></div>
+
+    </div>
+
+
+    <!-- EXPERIENCE -->
+    <div class="builder-section">
+
+      <div class="section-top">
+        <h2>Experience</h2>
+
+        <button class="add-btn" id="addExperienceBtn">
+          + Add
+        </button>
+      </div>
+
+      <div id="experienceContainer"></div>
+
+    </div>
+
+  </div>
+
+
+  <!-- RIGHT SIDE -->
+  <div class="builder-right">
+
+    <div class="resume-preview-live" id="resumePreview">
+
+      <h1 id="previewName">
+        Your Name
+      </h1>
+
+      <div class="preview-contact">
+        <span id="previewEmail">Email</span>
+        <span id="previewPhone">Phone</span>
+      </div>
+
+
+      <div class="preview-block">
+        <h3>Professional Summary</h3>
+        <p id="previewSummary">
+          Your professional summary will appear here.
+        </p>
+      </div>
+
+
+      <div class="preview-block">
+        <h3>Education</h3>
+        <div id="previewEducation"></div>
+      </div>
+
+
+      <div class="preview-block">
+        <h3>Experience</h3>
+        <div id="previewExperience"></div>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
