@@ -250,6 +250,311 @@ function renderExperiencePreview() {
 
 }
 
+// SKILLS
+
+const skillsContainer = document.getElementById('skillsContainer');
+const addSkillBtn = document.getElementById('addSkillBtn');
+
+function renderSkillsPreview() {
+
+  const previewSkills = document.getElementById('previewSkills');
+
+  previewSkills.innerHTML = '';
+
+  const skills = document.querySelectorAll('.skillInput');
+
+  skills.forEach(skill => {
+
+    const span = document.createElement('span');
+
+    span.classList.add('skill-tag');
+
+    span.innerText = skill.value || 'Skill';
+
+    previewSkills.appendChild(span);
+
+
+
+    skill.addEventListener('input', renderSkillsPreview);
+
+  });
+
+}
+
+
+if(addSkillBtn) {
+
+addSkillBtn.addEventListener('click', () => {
+
+  const card = document.createElement('div');
+
+  card.classList.add('dynamic-card');
+
+  card.innerHTML = `
+
+    <input type="text" class="skillInput" placeholder="Skill">
+
+    <button class="remove-btn">
+      Remove
+    </button>
+
+  `;
+
+  skillsContainer.appendChild(card);
+
+  renderSkillsPreview();
+
+
+  card.querySelector('.remove-btn').addEventListener('click', () => {
+
+    card.remove();
+
+    renderSkillsPreview();
+
+  });
+
+});
+
+}
+
+// PROJECTS
+
+const projectsContainer = document.getElementById('projectsContainer');
+const addProjectBtn = document.getElementById('addProjectBtn');
+
+function renderProjectsPreview() {
+
+  const previewProjects = document.getElementById('previewProjects');
+
+  previewProjects.innerHTML = '';
+
+  const projectCards = document.querySelectorAll('.project-card');
+
+  projectCards.forEach(card => {
+
+    const title = card.querySelector('.projectTitle');
+    const stack = card.querySelector('.projectStack');
+    const description = card.querySelector('.projectDescription');
+
+    const div = document.createElement('div');
+
+    div.classList.add('preview-item');
+
+    div.innerHTML = `
+
+      <h4>
+        ${title.value || 'Project'}
+      </h4>
+
+      <p>
+        ${stack.value || 'Tech Stack'}
+      </p>
+
+      <p>
+        ${description.value || 'Project description'}
+      </p>
+
+    `;
+
+    previewProjects.appendChild(div);
+
+
+
+    title.addEventListener('input', renderProjectsPreview);
+    stack.addEventListener('input', renderProjectsPreview);
+    description.addEventListener('input', renderProjectsPreview);
+
+  });
+
+}
+
+
+if(addProjectBtn) {
+
+addProjectBtn.addEventListener('click', () => {
+
+  const card = document.createElement('div');
+
+  card.classList.add('dynamic-card', 'project-card');
+
+  card.innerHTML = `
+
+    <input type="text" class="projectTitle" placeholder="Project Name">
+
+    <input type="text" class="projectStack" placeholder="Tech Stack">
+
+    <textarea class="projectDescription" placeholder="Project Description"></textarea>
+
+    <button class="remove-btn">
+      Remove
+    </button>
+
+  `;
+
+  projectsContainer.appendChild(card);
+
+  renderProjectsPreview();
+
+
+  card.querySelector('.remove-btn').addEventListener('click', () => {
+
+    card.remove();
+
+    renderProjectsPreview();
+
+  });
+
+});
+
+}
+
+// CERTIFICATIONS
+
+const certificationsContainer = document.getElementById('certificationsContainer');
+const addCertificationBtn = document.getElementById('addCertificationBtn');
+
+function renderCertificationsPreview() {
+
+  const previewCertifications = document.getElementById('previewCertifications');
+
+  previewCertifications.innerHTML = '';
+
+  const certifications = document.querySelectorAll('.certificationInput');
+
+  certifications.forEach(cert => {
+
+    const div = document.createElement('div');
+
+    div.classList.add('preview-item');
+
+    div.innerHTML = `
+
+      <p>
+        ${cert.value || 'Certification'}
+      </p>
+
+    `;
+
+    previewCertifications.appendChild(div);
+
+
+
+    cert.addEventListener('input', renderCertificationsPreview);
+
+  });
+
+}
+
+
+if(addCertificationBtn) {
+
+addCertificationBtn.addEventListener('click', () => {
+
+  const card = document.createElement('div');
+
+  card.classList.add('dynamic-card');
+
+  card.innerHTML = `
+
+    <input type="text" class="certificationInput" placeholder="Certification Name">
+
+    <button class="remove-btn">
+      Remove
+    </button>
+
+  `;
+
+  certificationsContainer.appendChild(card);
+
+  renderCertificationsPreview();
+
+
+  card.querySelector('.remove-btn').addEventListener('click', () => {
+
+    card.remove();
+
+    renderCertificationsPreview();
+
+  });
+
+});
+
+}
+
+
+// LANGUAGES
+
+const languagesContainer = document.getElementById('languagesContainer');
+const addLanguageBtn = document.getElementById('addLanguageBtn');
+
+function renderLanguagesPreview() {
+
+  const previewLanguages = document.getElementById('previewLanguages');
+
+  previewLanguages.innerHTML = '';
+
+  const languages = document.querySelectorAll('.languageInput');
+
+  languages.forEach(language => {
+
+    const div = document.createElement('div');
+
+    div.classList.add('preview-item');
+
+    div.innerHTML = `
+
+      <p>
+        ${language.value || 'Language'}
+      </p>
+
+    `;
+
+    previewLanguages.appendChild(div);
+
+
+
+    language.addEventListener('input', renderLanguagesPreview);
+
+  });
+
+}
+
+
+if(addLanguageBtn) {
+
+addLanguageBtn.addEventListener('click', () => {
+
+  const card = document.createElement('div');
+
+  card.classList.add('dynamic-card');
+
+  card.innerHTML = `
+
+    <input type="text" class="languageInput" placeholder="Language">
+
+    <button class="remove-btn">
+      Remove
+    </button>
+
+  `;
+
+  languagesContainer.appendChild(card);
+
+  renderLanguagesPreview();
+
+
+  card.querySelector('.remove-btn').addEventListener('click', () => {
+
+    card.remove();
+
+    renderLanguagesPreview();
+
+  });
+
+});
+
+}
+
 }
 
 

@@ -351,15 +351,17 @@ html {
 /* ---------------------------------builder UI--------------------------------- */
 
 .builder-container {
-  min-height: 100vh;
+  height: 100vh;
   display: grid;
   grid-template-columns: 1fr 1fr;
+  overflow: hidden;
 }
 
 .builder-left {
   padding: 50px;
   overflow-y: auto;
   border-right: 1px solid #e5e5e5;
+  height: 100vh;
 }
 
 .builder-header {
@@ -376,7 +378,7 @@ html {
 }
 
 .builder-section {
-  margin-bottom: 50px;
+  margin-bottom: 40px;
 }
 
 .builder-section h2 {
@@ -438,22 +440,29 @@ html {
 }
 
 .builder-right {
-  padding: 50px;
   background: #f7f7f7;
+  height: 100vh;
   overflow-y: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  padding: 50px;
 }
 
 .resume-preview-live {
-  max-width: 750px;
-  margin: auto;
+  width: 100%;
+  max-width: 850px;
+  min-height: 1120px;
   background: #fff;
-  padding: 50px;
+  padding: 70px;
   box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+  border-radius: 6px;
 }
 
 .resume-preview-live h1 {
-  font-size: 2.5rem;
-  margin-bottom: 10px;
+  font-size: 2.2rem;
+  margin-bottom: 12px;
 }
 
 .preview-contact {
@@ -465,7 +474,7 @@ html {
 }
 
 .preview-block {
-  margin-bottom: 35px;
+  margin-bottom: 32px;
 }
 
 .preview-block h3 {
@@ -491,14 +500,22 @@ html {
 
   .builder-container {
     grid-template-columns: 1fr;
-  }
-
-  .builder-right {
-    padding: 30px;
+    height: auto;
   }
 
   .builder-left {
+    height: auto;
     border-right: none;
+  }
+
+  .builder-right {
+    height: auto;
+    padding: 30px;
+  }
+
+  .resume-preview-live {
+    padding: 40px;
+    min-height: auto;
   }
 
 }
@@ -518,4 +535,16 @@ html {
 .preview-item p {
   color: #555;
   line-height: 1.7;
+}
+
+
+/*--------------------------------------------*/
+.skill-tag {
+  display: inline-block;
+  padding: 8px 14px;
+  border: 1px solid #dcdcdc;
+  border-radius: 999px;
+  margin-right: 10px;
+  margin-bottom: 10px;
+  font-size: 0.9rem;
 }
