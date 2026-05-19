@@ -892,3 +892,55 @@ if(savedTemplate) {
   });
 
 }
+
+// PDF DOWNLOAD
+
+const downloadResumeBtn =
+  document.getElementById('downloadResumeBtn');
+
+
+if(downloadResumeBtn) {
+
+downloadResumeBtn.addEventListener('click', () => {
+
+  const element =
+    document.getElementById('resumePreview');
+
+
+  const currentName =
+    fullName.value.trim() || 'resume';
+
+
+  const options = {
+
+    margin: 0,
+
+    filename: `${currentName}.pdf`,
+
+    image: {
+      type: 'jpeg',
+      quality: 1
+    },
+
+    html2canvas: {
+      scale: 2,
+      useCORS: true
+    },
+
+    jsPDF: {
+      unit: 'mm',
+      format: 'a4',
+      orientation: 'portrait'
+    }
+
+  };
+
+
+  html2pdf()
+    .set(options)
+    .from(element)
+    .save();
+
+});
+
+}

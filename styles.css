@@ -675,3 +675,69 @@ html {
 }
 
 
+
+/* ------------------------------ DOWNLOAD BUTTON --------------------------------------------- */
+
+.download-btn {
+  width: 100%;
+
+  margin-top: 30px;
+
+  padding: 18px;
+
+  border: none;
+
+  background: #000;
+
+  color: #fff;
+
+  font-size: 1rem;
+
+  border-radius: 16px;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+.download-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* PDF SAFE */
+
+.resume-preview-live {
+  overflow: hidden;
+}
+
+.preview-block,
+.preview-item {
+  page-break-inside: avoid;
+}
+
+.skill-tag {
+  page-break-inside: avoid;
+}
+
+@media print {
+
+  body {
+    background: #fff;
+  }
+
+  .builder-left {
+    display: none;
+  }
+
+  .builder-right {
+    width: 100%;
+    padding: 0;
+    background: #fff;
+  }
+
+  .resume-preview-live {
+    box-shadow: none;
+    max-width: 100%;
+  }
+
+}
