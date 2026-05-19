@@ -518,6 +518,10 @@ html {
     min-height: auto;
   }
 
+  .template-grid {
+  grid-template-columns: 1fr;
+  }
+
 }
 
 
@@ -548,3 +552,126 @@ html {
   margin-bottom: 10px;
   font-size: 0.9rem;
 }
+
+/* -------------------------------------- typography -------------------------------------- */
+
+.resume-preview-live {
+  line-height: 1.6;
+}
+
+.resume-preview-live h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+.preview-contact {
+  font-size: 0.95rem;
+  border-bottom: 1px solid #e5e5e5;
+  padding-bottom: 20px;
+}
+
+.preview-block h3 {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.preview-item h4 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.preview-item p {
+  font-size: 0.95rem;
+}
+
+.preview-block:last-child {
+  margin-bottom: 0;
+}
+
+#previewSummary {
+  line-height: 1.8;
+  color: #444;
+}
+
+
+/* --------------------------------TEMPLATE SELECTOR-------------------------- */
+
+.template-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.template-card {
+  border: 1px solid #e5e5e5;
+  border-radius: 18px;
+  padding: 24px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.template-card:hover {
+  border-color: #000;
+  transform: translateY(-3px);
+}
+
+.template-card h3 {
+  margin-bottom: 10px;
+}
+
+.template-card p {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.active-template {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+
+.active-template p {
+  color: rgba(255,255,255,0.8);
+}
+
+/* ------------------MINIMAL TEMPLATE */
+
+.minimal-template {
+  font-family: 'Inter', sans-serif;
+}
+
+
+/*------------------- MODERN TEMPLATE */
+
+.modern-template {
+  font-family: 'Inter', sans-serif;
+
+  border-left: 10px solid #000;
+
+  padding-left: 60px;
+}
+
+.modern-template h1 {
+  font-size: 3rem;
+  text-transform: uppercase;
+}
+
+.modern-template .preview-block h3 {
+  font-size: 1rem;
+  border-bottom: 2px solid #000;
+}
+
+.modern-template .preview-item h4 {
+  font-size: 1.05rem;
+}
+
+.modern-template .skill-tag {
+  background: #000;
+  color: #fff;
+  border-color: #000;
+}
+
+

@@ -206,6 +206,9 @@ function renderEducationPreview() {
 
   const previewEducation = document.getElementById('previewEducation');
 
+const educationBlock =
+  previewEducation.closest('.preview-block');
+
   previewEducation.innerHTML = '';
 
   const educationCards = document.querySelectorAll('.dynamic-card');
@@ -243,6 +246,10 @@ function renderEducationPreview() {
     }
 
   });
+  educationBlock.style.display =
+  previewEducation.innerHTML.trim() === ''
+    ? 'none'
+    : 'block';
   saveResumeData();
 
 }
@@ -291,6 +298,9 @@ function renderExperiencePreview() {
 
   const previewExperience = document.getElementById('previewExperience');
 
+const experienceBlock =
+  previewExperience.closest('.preview-block');
+
   previewExperience.innerHTML = '';
 
   const experienceCards = document.querySelectorAll('.dynamic-card');
@@ -336,6 +346,10 @@ function renderExperiencePreview() {
     }
 
   });
+  experienceBlock.style.display =
+  previewExperience.innerHTML.trim() === ''
+    ? 'none'
+    : 'block';
   saveResumeData();
 
 }
@@ -347,7 +361,8 @@ const addSkillBtn = document.getElementById('addSkillBtn');
 
 function renderSkillsPreview() {
 
-  const previewSkills = document.getElementById('previewSkills');
+  const skillsBlock =
+  previewSkills.closest('.preview-block');
 
   previewSkills.innerHTML = '';
 
@@ -355,19 +370,25 @@ function renderSkillsPreview() {
 
   skills.forEach(skill => {
 
+    skill.addEventListener('input', renderSkillsPreview);
+
+    if(skill.value.trim() === '') return;
+
     const span = document.createElement('span');
 
     span.classList.add('skill-tag');
 
-    span.innerText = skill.value || 'Skill';
+    span.innerText = skill.value;
 
     previewSkills.appendChild(span);
 
+});
 
+  skillsBlock.style.display =
+  previewSkills.innerHTML.trim() === ''
+    ? 'none'
+    : 'block';
 
-    skill.addEventListener('input', renderSkillsPreview);
-
-  });
   saveResumeData();
 
 }
@@ -415,7 +436,8 @@ const addProjectBtn = document.getElementById('addProjectBtn');
 
 function renderProjectsPreview() {
 
-  const previewProjects = document.getElementById('previewProjects');
+  const projectsBlock =
+  previewProjects.closest('.preview-block');
 
   previewProjects.innerHTML = '';
 
@@ -456,6 +478,12 @@ function renderProjectsPreview() {
     description.addEventListener('input', renderProjectsPreview);
 
   });
+
+  projectsBlock.style.display =
+  previewProjects.innerHTML.trim() === ''
+    ? 'none'
+    : 'block';
+
   saveResumeData();
 }
 
@@ -506,13 +534,17 @@ const addCertificationBtn = document.getElementById('addCertificationBtn');
 
 function renderCertificationsPreview() {
 
-  const previewCertifications = document.getElementById('previewCertifications');
+  const certificationsBlock =
+  previewCertifications.closest('.preview-block');
 
   previewCertifications.innerHTML = '';
 
   const certifications = document.querySelectorAll('.certificationInput');
 
   certifications.forEach(cert => {
+    cert.addEventListener('input', renderCertificationsPreview);
+
+    if(cert.value.trim() === '') return;
 
     const div = document.createElement('div');
 
@@ -528,11 +560,13 @@ function renderCertificationsPreview() {
 
     previewCertifications.appendChild(div);
 
-
-
-    cert.addEventListener('input', renderCertificationsPreview);
-
   });
+
+  certificationsBlock.style.display =
+  previewCertifications.innerHTML.trim() === ''
+    ? 'none'
+    : 'block';
+
   saveResumeData();
 
 }
@@ -581,13 +615,17 @@ const addLanguageBtn = document.getElementById('addLanguageBtn');
 
 function renderLanguagesPreview() {
 
-  const previewLanguages = document.getElementById('previewLanguages');
+  const languagesBlock =
+  previewLanguages.closest('.preview-block');
 
   previewLanguages.innerHTML = '';
 
   const languages = document.querySelectorAll('.languageInput');
 
   languages.forEach(language => {
+    language.addEventListener('input', renderLanguagesPreview);
+    
+    if(language.value.trim() === '') return;
 
     const div = document.createElement('div');
 
@@ -605,9 +643,15 @@ function renderLanguagesPreview() {
 
 
 
-    language.addEventListener('input', renderLanguagesPreview);
+    
 
   });
+
+  languagesBlock.style.display =
+  previewLanguages.innerHTML.trim() === ''
+    ? 'none'
+    : 'block';
+
   saveResumeData();
 
 }
@@ -774,4 +818,77 @@ if(savedResume) {
 
 }
 
+// TEMPLATE SWITCHING
 
+const templateCards =
+  document.querySelectorAll('.template-card');
+
+const resumePreview =
+  document.getElementById('resumePreview');
+
+
+templateCards.forEach(card => {
+
+  card.addEventListener('click', () => {
+
+    templateCards.forEach(c => {
+      c.classList.remove('active-template');
+    });
+
+    card.classList.add('active-template');
+
+    const selectedTemplate =
+      card.dataset.template;
+
+
+    resumePreview.classList.remove(
+      'minimal-template',
+      'modern-template'
+    );
+
+
+    resumePreview.classList.add(
+      `${selectedTemplate}-template`
+    );
+
+
+
+    localStorage.setItem(
+      'selectedTemplate',
+      selectedTemplate
+    );
+
+  });
+
+});
+
+
+// RESTORE TEMPLATE
+
+const savedTemplate =
+  localStorage.getItem('selectedTemplate');
+
+
+if(savedTemplate) {
+
+  resumePreview.classList.remove(
+    'minimal-template',
+    'modern-template'
+  );
+
+  resumePreview.classList.add(
+    `${savedTemplate}-template`
+  );
+
+
+  templateCards.forEach(card => {
+
+    card.classList.remove('active-template');
+
+    if(card.dataset.template === savedTemplate) {
+      card.classList.add('active-template');
+    }
+
+  });
+
+}
