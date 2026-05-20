@@ -9,7 +9,7 @@ if(buildBtn) {
 
 buildBtn.addEventListener('click', () => {
 
-    window.location.href = 'auth.html';
+    window.location.href = 'builder.html';
 
 });
 
@@ -901,7 +901,7 @@ const downloadResumeBtn =
 
 if(downloadResumeBtn) {
 
-downloadResumeBtn.addEventListener('click', () => {
+downloadResumeBtn.addEventListener('click', async () => {
 
   const element =
     document.getElementById('resumePreview');
@@ -909,6 +909,11 @@ downloadResumeBtn.addEventListener('click', () => {
 
   const currentName =
     fullName.value.trim() || 'resume';
+
+  downloadResumeBtn.innerText =
+  'Generating PDF...';
+
+  downloadResumeBtn.disabled = true;
 
 
   const options = {
@@ -936,10 +941,18 @@ downloadResumeBtn.addEventListener('click', () => {
   };
 
 
-  html2pdf()
-    .set(options)
-    .from(element)
-    .save();
+html2pdf()
+  .set(options)
+  .from(element)
+  .save()
+  .then(() => {
+
+    downloadResumeBtn.innerText =
+      'Download Resume PDF';
+
+    downloadResumeBtn.disabled = false;
+
+  });
 
 });
 
