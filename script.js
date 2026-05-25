@@ -957,3 +957,20 @@ html2pdf()
 });
 
 }
+
+// TEMPLATE PAGE NAVIGATION
+
+const chooseTemplateBtn =
+  document.getElementById('chooseTemplateBtn');
+
+
+if(chooseTemplateBtn) {
+
+  chooseTemplateBtn.addEventListener('click', () => {
+
+    window.location.href =
+      'templates.html';
+
+  });
+
+}
