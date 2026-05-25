@@ -923,3 +923,181 @@ html {
   font-size: 1rem;
 
 }
+
+/* --------------------------------------------------------Template -------------------------------------------*/
+
+/* TEMPLATE RENDER PAGE */
+
+.template-render-page {
+
+  min-height: 100vh;
+
+  background: #f5f5f5;
+
+  padding: 50px;
+
+}
+
+
+.template-topbar {
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 40px;
+
+}
+
+
+#templateRenderer {
+
+  display: flex;
+
+  justify-content: center;
+
+}
+
+
+
+/*------------------------------------------------------------------------------------------------------------------------*/
+
+/* SIDEBAR RESUME TEMPLATE */
+
+.resume-sidebar-template {
+
+  width: 210mm;
+
+  min-height: 297mm;
+
+  background: #fff;
+
+  display: grid;
+
+  grid-template-columns: 260px 1fr;
+
+  overflow: hidden;
+
+  box-shadow: 0 20px 60px rgba(0,0,0,0.05);
+
+}
+
+
+/* SIDEBAR */
+
+.sidebar-column {
+
+  background: #f7f7f7;
+
+  padding: 40px 28px;
+
+  border-right: 1px solid #e5e5e5;
+
+}
+
+
+.sidebar-profile {
+
+  margin-bottom: 40px;
+
+}
+
+
+.sidebar-profile h2 {
+
+  font-size: 2rem;
+
+  line-height: 1.2;
+
+}
+
+
+.sidebar-block {
+
+  margin-bottom: 34px;
+
+}
+
+
+.sidebar-block h3 {
+
+  font-size: 0.85rem;
+
+  text-transform: uppercase;
+
+  letter-spacing: 1.5px;
+
+  margin-bottom: 14px;
+
+  border-bottom: 1px solid #ccc;
+
+  padding-bottom: 8px;
+
+}
+
+
+.sidebar-block p {
+
+  margin-bottom: 10px;
+
+  color: #444;
+
+  line-height: 1.5;
+
+}
+
+
+.sidebar-skill {
+
+  display: inline-block;
+
+  padding: 7px 12px;
+
+  border-radius: 999px;
+
+  background: #000;
+
+  color: #fff;
+
+  font-size: 0.82rem;
+
+  margin-right: 8px;
+
+  margin-bottom: 8px;
+
+}
+
+
+/* MAIN COLUMN */
+
+.main-column {
+
+  padding: 50px;
+
+}
+
+
+.main-column .preview-block {
+
+  margin-bottom: 34px;
+
+}
+
+
+.main-column .preview-block h3 {
+
+  text-transform: uppercase;
+
+  letter-spacing: 1.5px;
+
+  font-size: 0.82rem;
+
+  border-bottom: 1px solid #ddd;
+
+  padding-bottom: 8px;
+
+  margin-bottom: 18px;
+
+}

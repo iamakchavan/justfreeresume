@@ -17,7 +17,7 @@ templateButtons.forEach(button => {
 
 
     window.location.href =
-      `templates.html?type=${selectedTemplate}`;
+      `template.html?type=${selectedTemplate}`;
 
   });
 

@@ -1,0 +1,454 @@
+// GET RESUME DATA
+
+const resumeData =
+  JSON.parse(localStorage.getItem('resumeData'));
+
+
+// GET TEMPLATE TYPE
+
+const params =
+  new URLSearchParams(window.location.search);
+
+const templateType =
+  params.get('type') || 'minimal';
+
+
+// ROOT CONTAINER
+
+const templateRenderer =
+  document.getElementById('templateRenderer');
+
+
+// MINIMAL TEMPLATE
+
+function renderMinimalTemplate(data) {
+
+  templateRenderer.innerHTML = `
+
+    <div class="resume-preview-live">
+
+      <h1>
+        ${data.personal.fullName || ''}
+      </h1>
+
+      <div class="preview-contact">
+
+        <span>${data.personal.email || ''}</span>
+
+        <span>${data.personal.phone || ''}</span>
+
+        <span>${data.personal.linkedin || ''}</span>
+
+      </div>
+
+
+      ${data.personal.summary ? `
+      <div class="preview-block">
+
+        <h3>Professional Summary</h3>
+
+        <p id="previewSummary">
+          ${data.personal.summary}
+        </p>
+
+      </div>
+      ` : ''}
+
+
+      ${data.experience.length ? `
+      <div class="preview-block">
+
+        <h3>Experience</h3>
+
+        ${data.experience.map(exp => `
+
+          <div class="preview-item">
+
+            <h4>${exp.role}</h4>
+
+            <p>
+              ${exp.company} • ${exp.duration}
+            </p>
+
+            <p>
+              ${exp.description}
+            </p>
+
+          </div>
+
+        `).join('')}
+
+      </div>
+      ` : ''}
+
+
+      ${data.projects.length ? `
+      <div class="preview-block">
+
+        <h3>Projects</h3>
+
+        ${data.projects.map(project => `
+
+          <div class="preview-item">
+
+            <h4>${project.title}</h4>
+
+            <p>${project.stack}</p>
+
+            <p>${project.description}</p>
+
+          </div>
+
+        `).join('')}
+
+      </div>
+      ` : ''}
+
+
+      ${data.education.length ? `
+      <div class="preview-block">
+
+        <h3>Education</h3>
+
+        ${data.education.map(edu => `
+
+          <div class="preview-item">
+
+            <h4>${edu.degree}</h4>
+
+            <p>
+              ${edu.college} • ${edu.year}
+            </p>
+
+          </div>
+
+        `).join('')}
+
+      </div>
+      ` : ''}
+
+
+      ${data.skills.length ? `
+      <div class="preview-block">
+
+        <h3>Skills</h3>
+
+        ${data.skills.map(skill => `
+
+          <span class="skill-tag">
+            ${skill}
+          </span>
+
+        `).join('')}
+
+      </div>
+      ` : ''}
+
+
+      ${data.certifications.length ? `
+      <div class="preview-block">
+
+        <h3>Certifications</h3>
+
+        ${data.certifications.map(cert => `
+
+          <div class="preview-item">
+            <p>${cert}</p>
+          </div>
+
+        `).join('')}
+
+      </div>
+      ` : ''}
+
+
+      ${data.languages.length ? `
+      <div class="preview-block">
+
+        <h3>Languages</h3>
+
+        ${data.languages.map(language => `
+
+          <div class="preview-item">
+            <p>${language}</p>
+          </div>
+
+        `).join('')}
+
+      </div>
+      ` : ''}
+
+    </div>
+
+  `;
+
+}
+
+// SIDEBAR TEMPLATE
+
+function renderSidebarTemplate(data) {
+
+  templateRenderer.innerHTML = `
+
+    <div class="resume-sidebar-template">
+
+      <!-- SIDEBAR -->
+
+      <div class="sidebar-column">
+
+        <div class="sidebar-profile">
+
+          <h2>
+            ${data.personal.fullName || ''}
+          </h2>
+
+        </div>
+
+
+        <div class="sidebar-block">
+
+          <h3>Contact</h3>
+
+          <p>${data.personal.email || ''}</p>
+
+          <p>${data.personal.phone || ''}</p>
+
+          <p>${data.personal.linkedin || ''}</p>
+
+        </div>
+
+
+        ${data.skills.length ? `
+        <div class="sidebar-block">
+
+          <h3>Skills</h3>
+
+          ${data.skills.map(skill => `
+
+            <span class="sidebar-skill">
+              ${skill}
+            </span>
+
+          `).join('')}
+
+        </div>
+        ` : ''}
+
+
+        ${data.languages.length ? `
+        <div class="sidebar-block">
+
+          <h3>Languages</h3>
+
+          ${data.languages.map(language => `
+
+            <p>${language}</p>
+
+          `).join('')}
+
+        </div>
+        ` : ''}
+
+
+        ${data.certifications.length ? `
+        <div class="sidebar-block">
+
+          <h3>Certifications</h3>
+
+          ${data.certifications.map(cert => `
+
+            <p>${cert}</p>
+
+          `).join('')}
+
+        </div>
+        ` : ''}
+
+      </div>
+
+
+
+      <!-- MAIN CONTENT -->
+
+      <div class="main-column">
+
+        ${data.personal.summary ? `
+        <div class="preview-block">
+
+          <h3>Professional Summary</h3>
+
+          <p>
+            ${data.personal.summary}
+          </p>
+
+        </div>
+        ` : ''}
+
+
+        ${data.experience.length ? `
+        <div class="preview-block">
+
+          <h3>Experience</h3>
+
+          ${data.experience.map(exp => `
+
+            <div class="preview-item">
+
+              <h4>${exp.role}</h4>
+
+              <p>
+                ${exp.company} • ${exp.duration}
+              </p>
+
+              <p>
+                ${exp.description}
+              </p>
+
+            </div>
+
+          `).join('')}
+
+        </div>
+        ` : ''}
+
+
+        ${data.projects.length ? `
+        <div class="preview-block">
+
+          <h3>Projects</h3>
+
+          ${data.projects.map(project => `
+
+            <div class="preview-item">
+
+              <h4>${project.title}</h4>
+
+              <p>${project.stack}</p>
+
+              <p>${project.description}</p>
+
+            </div>
+
+          `).join('')}
+
+        </div>
+        ` : ''}
+
+
+        ${data.education.length ? `
+        <div class="preview-block">
+
+          <h3>Education</h3>
+
+          ${data.education.map(edu => `
+
+            <div class="preview-item">
+
+              <h4>${edu.degree}</h4>
+
+              <p>
+                ${edu.college} • ${edu.year}
+              </p>
+
+            </div>
+
+          `).join('')}
+
+        </div>
+        ` : ''}
+
+      </div>
+
+    </div>
+
+  `;
+
+}
+
+
+// RENDER TEMPLATE
+
+if(templateType === 'minimal') {
+
+  renderMinimalTemplate(resumeData);
+
+}
+
+if(templateType === 'sidebar') {
+
+  renderSidebarTemplate(resumeData);
+
+}
+
+// BACK BUTTON
+
+document
+  .getElementById('backToBuilderBtn')
+  .addEventListener('click', () => {
+
+    window.location.href = 'builder.html';
+
+});
+
+
+// PDF DOWNLOAD
+
+const downloadResumeBtn =
+  document.getElementById('downloadResumeBtn');
+
+
+downloadResumeBtn.addEventListener('click', async () => {
+
+  const element =
+    document.querySelector('.resume-preview-live');
+
+
+  const currentName =
+    resumeData.personal.fullName || 'resume';
+
+
+  downloadResumeBtn.innerText =
+    'Generating PDF...';
+
+  downloadResumeBtn.disabled = true;
+
+
+  const options = {
+
+    margin: 0,
+
+    filename: `${currentName}.pdf`,
+
+    image: {
+      type: 'jpeg',
+      quality: 1
+    },
+
+    html2canvas: {
+      scale: 2,
+      useCORS: true
+    },
+
+    jsPDF: {
+      unit: 'mm',
+      format: 'a4',
+      orientation: 'portrait'
+    }
+
+  };
+
+
+  html2pdf()
+    .set(options)
+    .from(element)
+    .save()
+    .then(() => {
+
+      downloadResumeBtn.innerText =
+        'Download PDF';
+
+      downloadResumeBtn.disabled = false;
+
+    });
+
+});
