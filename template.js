@@ -550,6 +550,417 @@ function renderExecutiveTemplate(data) {
 
 }
 
+// COMPACT TEMPLATE
+
+function renderCompactTemplate(data) {
+
+  templateRenderer.innerHTML = `
+
+    <div class="resume-compact-template">
+
+      <!-- HEADER -->
+
+      <div class="compact-header">
+
+        <h1>
+          ${data.personal.fullName || ''}
+        </h1>
+
+        <div class="compact-contact">
+
+          <span>${data.personal.email || ''}</span>
+
+          <span>${data.personal.phone || ''}</span>
+
+          <span>${data.personal.linkedin || ''}</span>
+
+        </div>
+
+      </div>
+
+
+      <!-- SUMMARY -->
+
+      ${data.personal.summary ? `
+      <div class="compact-section">
+
+        <h3>Summary</h3>
+
+        <p>
+          ${data.personal.summary}
+        </p>
+
+      </div>
+      ` : ''}
+
+
+      <!-- EXPERIENCE -->
+
+      ${data.experience.length ? `
+      <div class="compact-section">
+
+        <h3>Experience</h3>
+
+        ${data.experience.map(exp => `
+
+          <div class="compact-item pdf-safe-block">
+
+            <div class="compact-top-row">
+
+              <h4>${exp.role}</h4>
+
+              <span>${exp.duration}</span>
+
+            </div>
+
+            <p class="compact-subtitle">
+              ${exp.company}
+            </p>
+
+            <p>
+              ${exp.description}
+            </p>
+
+          </div>
+
+        `).join('')}
+
+      </div>
+      ` : ''}
+
+
+      <!-- PROJECTS -->
+
+      ${data.projects.length ? `
+      <div class="compact-section">
+
+        <h3>Projects</h3>
+
+        ${data.projects.map(project => `
+
+          <div class="compact-item pdf-safe-block">
+
+            <div class="compact-top-row">
+
+              <h4>${project.title}</h4>
+
+              <span>${project.stack}</span>
+
+            </div>
+
+            <p>
+              ${project.description}
+            </p>
+
+          </div>
+
+        `).join('')}
+
+      </div>
+      ` : ''}
+
+
+      <!-- EDUCATION -->
+
+      ${data.education.length ? `
+      <div class="compact-section">
+
+        <h3>Education</h3>
+
+        ${data.education.map(edu => `
+
+          <div class="compact-item pdf-safe-block">
+
+            <div class="compact-top-row">
+
+              <h4>${edu.degree}</h4>
+
+              <span>${edu.year}</span>
+
+            </div>
+
+            <p class="compact-subtitle">
+              ${edu.college}
+            </p>
+
+          </div>
+
+        `).join('')}
+
+      </div>
+      ` : ''}
+
+
+      <!-- TWO COLUMN FOOTER -->
+
+      <div class="compact-footer-grid">
+
+        ${data.skills.length ? `
+        <div class="compact-section">
+
+          <h3>Skills</h3>
+
+          <div class="compact-skills">
+
+            ${data.skills.map(skill => `
+
+              <span class="compact-skill-tag">
+                ${skill}
+              </span>
+
+            `).join('')}
+
+          </div>
+
+        </div>
+        ` : ''}
+
+
+        ${data.languages.length ? `
+        <div class="compact-section">
+
+          <h3>Languages</h3>
+
+          <p>
+            ${data.languages.join(' • ')}
+          </p>
+
+        </div>
+        ` : ''}
+
+
+        ${data.certifications.length ? `
+        <div class="compact-section">
+
+          <h3>Certifications</h3>
+
+          ${data.certifications.map(cert => `
+
+            <p>${cert}</p>
+
+          `).join('')}
+
+        </div>
+        ` : ''}
+
+      </div>
+
+    </div>
+
+  `;
+
+}
+
+// CREATIVE TEMPLATE
+
+function renderCreativeTemplate(data) {
+
+  templateRenderer.innerHTML = `
+
+    <div class="resume-creative-template">
+
+      <!-- LEFT ACCENT -->
+
+      <div class="creative-side-accent"></div>
+
+
+      <!-- MAIN -->
+
+      <div class="creative-main-content">
+
+        <!-- HEADER -->
+
+        <div class="creative-header">
+
+          <h1>
+            ${data.personal.fullName || ''}
+          </h1>
+
+          <div class="creative-contact">
+
+            <span>${data.personal.email || ''}</span>
+
+            <span>${data.personal.phone || ''}</span>
+
+            <span>${data.personal.linkedin || ''}</span>
+
+          </div>
+
+        </div>
+
+
+        <!-- SUMMARY -->
+
+        ${data.personal.summary ? `
+        <div class="creative-section">
+
+          <h3>About Me</h3>
+
+          <p>
+            ${data.personal.summary}
+          </p>
+
+        </div>
+        ` : ''}
+
+
+        <!-- EXPERIENCE -->
+
+        ${data.experience.length ? `
+        <div class="creative-section">
+
+          <h3>Experience</h3>
+
+          ${data.experience.map(exp => `
+
+            <div class="creative-item pdf-safe-block">
+
+              <div class="creative-top-row">
+
+                <h4>${exp.role}</h4>
+
+                <span>${exp.duration}</span>
+
+              </div>
+
+              <p class="creative-subtitle">
+                ${exp.company}
+              </p>
+
+              <p>
+                ${exp.description}
+              </p>
+
+            </div>
+
+          `).join('')}
+
+        </div>
+        ` : ''}
+
+
+        <!-- PROJECTS -->
+
+        ${data.projects.length ? `
+        <div class="creative-section">
+
+          <h3>Projects</h3>
+
+          ${data.projects.map(project => `
+
+            <div class="creative-item pdf-safe-block">
+
+              <div class="creative-top-row">
+
+                <h4>${project.title}</h4>
+
+                <span>${project.stack}</span>
+
+              </div>
+
+              <p>
+                ${project.description}
+              </p>
+
+            </div>
+
+          `).join('')}
+
+        </div>
+        ` : ''}
+
+
+        <!-- TWO COLUMN -->
+
+        <div class="creative-grid">
+
+          ${data.education.length ? `
+          <div class="creative-section">
+
+            <h3>Education</h3>
+
+            ${data.education.map(edu => `
+
+              <div class="creative-item pdf-safe-block">
+
+                <h4>${edu.degree}</h4>
+
+                <p class="creative-subtitle">
+                  ${edu.college}
+                </p>
+
+                <p>${edu.year}</p>
+
+              </div>
+
+            `).join('')}
+
+          </div>
+          ` : ''}
+
+
+          <div>
+
+            ${data.skills.length ? `
+            <div class="creative-section">
+
+              <h3>Skills</h3>
+
+              <div class="creative-skills">
+
+                ${data.skills.map(skill => `
+
+                  <span class="creative-skill-tag">
+                    ${skill}
+                  </span>
+
+                `).join('')}
+
+              </div>
+
+            </div>
+            ` : ''}
+
+
+            ${data.languages.length ? `
+            <div class="creative-section">
+
+              <h3>Languages</h3>
+
+              <p>
+                ${data.languages.join(' • ')}
+              </p>
+
+            </div>
+            ` : ''}
+
+
+            ${data.certifications.length ? `
+            <div class="creative-section">
+
+              <h3>Certifications</h3>
+
+              ${data.certifications.map(cert => `
+
+                <p>${cert}</p>
+
+              `).join('')}
+
+            </div>
+            ` : ''}
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  `;
+
+}
+
 
 // RENDER TEMPLATE
 
@@ -568,6 +979,18 @@ if(templateType === 'sidebar') {
 if(templateType === 'executive') {
 
   renderExecutiveTemplate(resumeData);
+
+}
+
+if(templateType === 'compact') {
+
+  renderCompactTemplate(resumeData);
+
+}
+
+if(templateType === 'creative') {
+
+  renderCreativeTemplate(resumeData);
 
 }
 
@@ -610,6 +1033,18 @@ if(templateType === 'executive') {
 
   element =
     document.querySelector('.resume-executive-template');
+
+}
+if(templateType === 'compact') {
+
+  element =
+    document.querySelector('.resume-compact-template');
+
+}
+if(templateType === 'creative') {
+
+  element =
+    document.querySelector('.resume-creative-template');
 
 }
 
