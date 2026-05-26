@@ -365,6 +365,191 @@ function renderSidebarTemplate(data) {
 
 }
 
+// EXECUTIVE TEMPLATE
+
+function renderExecutiveTemplate(data) {
+
+  templateRenderer.innerHTML = `
+
+    <div class="resume-executive-template">
+
+      <div class="executive-header">
+
+        <h1>
+          ${data.personal.fullName || ''}
+        </h1>
+
+        <div class="executive-contact">
+
+          <span>${data.personal.email || ''}</span>
+
+          <span>${data.personal.phone || ''}</span>
+
+          <span>${data.personal.linkedin || ''}</span>
+
+        </div>
+
+      </div>
+
+
+      ${data.personal.summary ? `
+      <div class="executive-section">
+
+        <h3>Professional Summary</h3>
+
+        <p>
+          ${data.personal.summary}
+        </p>
+
+      </div>
+      ` : ''}
+
+
+      ${data.experience.length ? `
+      <div class="executive-section">
+
+        <h3>Experience</h3>
+
+        ${data.experience.map(exp => `
+
+          <div class="executive-item pdf-safe-block">
+
+            <div class="executive-row">
+
+              <h4>${exp.role}</h4>
+
+              <span>${exp.duration}</span>
+
+            </div>
+
+            <p class="executive-company">
+              ${exp.company}
+            </p>
+
+            <p>
+              ${exp.description}
+            </p>
+
+          </div>
+
+        `).join('')}
+
+      </div>
+      ` : ''}
+
+
+      ${data.projects.length ? `
+      <div class="executive-section">
+
+        <h3>Projects</h3>
+
+        ${data.projects.map(project => `
+
+          <div class="executive-item pdf-safe-block">
+
+            <div class="executive-row">
+
+              <h4>${project.title}</h4>
+
+              <span>${project.stack}</span>
+
+            </div>
+
+            <p>
+              ${project.description}
+            </p>
+
+          </div>
+
+        `).join('')}
+
+      </div>
+      ` : ''}
+
+
+      ${data.education.length ? `
+      <div class="executive-section">
+
+        <h3>Education</h3>
+
+        ${data.education.map(edu => `
+
+          <div class="executive-item pdf-safe-block">
+
+            <div class="executive-row">
+
+              <h4>${edu.degree}</h4>
+
+              <span>${edu.year}</span>
+
+            </div>
+
+            <p class="executive-company">
+              ${edu.college}
+            </p>
+
+          </div>
+
+        `).join('')}
+
+      </div>
+      ` : ''}
+
+
+      ${data.skills.length ? `
+      <div class="executive-section">
+
+        <h3>Skills</h3>
+
+        <div class="executive-skills">
+
+          ${data.skills.map(skill => `
+
+            <span class="executive-skill-tag">
+              ${skill}
+            </span>
+
+          `).join('')}
+
+        </div>
+
+      </div>
+      ` : ''}
+
+
+      ${data.certifications.length ? `
+      <div class="executive-section">
+
+        <h3>Certifications</h3>
+
+        ${data.certifications.map(cert => `
+
+          <p>${cert}</p>
+
+        `).join('')}
+
+      </div>
+      ` : ''}
+
+
+      ${data.languages.length ? `
+      <div class="executive-section">
+
+        <h3>Languages</h3>
+
+        <p>
+          ${data.languages.join(' • ')}
+        </p>
+
+      </div>
+      ` : ''}
+
+    </div>
+
+  `;
+
+}
+
 
 // RENDER TEMPLATE
 
@@ -377,6 +562,12 @@ if(templateType === 'minimal') {
 if(templateType === 'sidebar') {
 
   renderSidebarTemplate(resumeData);
+
+}
+
+if(templateType === 'executive') {
+
+  renderExecutiveTemplate(resumeData);
 
 }
 
@@ -399,8 +590,28 @@ const downloadResumeBtn =
 
 downloadResumeBtn.addEventListener('click', async () => {
 
-  const element =
+  let element;
+
+if(templateType === 'minimal') {
+
+  element =
     document.querySelector('.resume-preview-live');
+
+}
+
+if(templateType === 'sidebar') {
+
+  element =
+    document.querySelector('.resume-sidebar-template');
+
+}
+
+if(templateType === 'executive') {
+
+  element =
+    document.querySelector('.resume-executive-template');
+
+}
 
 
   const currentName =
