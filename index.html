@@ -10,6 +10,25 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "JustFreeResume",
+    "url": "https://justfreeresume.com",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "All",
+    "browserRequirements": "Requires HTML5, localStorage support.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0.00",
+      "priceCurrency": "USD"
+    },
+    "abstract": "A privacy-first, zero-signup, completely free online resume and CV builder that runs entirely in the user's web browser using local storage."
+  }
+  </script>
+  
 </head>
 <body>
 
@@ -20,7 +39,8 @@
     <div class="nav-links">
       <a href="#features">Features</a>
       <a href="#templates">Templates</a>
-      <a href="#pricing">Pricing</a>
+      <a href="#about-preview">About</a>
+      <a href="#blog-preview">Blog</a>
     </div>
 
     <button class="nav-btn" onclick="window.location.href='builder.html'">
@@ -45,7 +65,7 @@
 
       <p>
         Create clean, minimalist and recruiter-friendly resumes
-        with premium templates and instant PDF downloads.
+        with premium templates and instant PDF downloads for FREE.
       </p>
 
       <div class="hero-buttons">
@@ -105,7 +125,7 @@
       <div class="feature-card">
         <h3>Instant PDF</h3>
         <p>
-          Download your resume instantly in high quality PDF format.
+          Download your resume instantly in high quality PDF format for FREE.
         </p>
       </div>
 
@@ -152,10 +172,153 @@
   </section>
 
 
-  
+<!-- ABOUT SECTION -->
 
-  </section>
+<section class="about-preview-section"
+         id="about-preview">
 
+  <div class="about-preview-container">
+
+    <div class="about-preview-top">
+
+      <span class="section-mini-tag">
+        Privacy First, FREE FOREVER
+      </span>
+
+      <h2>
+        Your Resume<br>
+        Should Stay Yours.
+      </h2>
+
+    </div>
+
+
+    <div class="about-preview-bottom">
+
+      <p>
+        MyResume is built with a privacy-first philosophy.
+        Your resume data stays inside your browser and is never
+        sold, stored or locked behind unnecessary signups/paywall.
+      </p>
+
+      <p>
+        We believe resume building should be fast, clean,
+        accessible and genuinely useful for everyone.
+      </p>
+
+      <button class="primary-btn"
+              onclick="window.location.href='about.html'">
+
+        Learn More
+
+      </button>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- BLOG PREVIEW -->
+<!-- BLOG SECTION -->
+
+<section class="blog-preview-section"
+         id="blog-preview">
+
+  <div class="blog-preview-header">
+
+    <span class="section-mini-tag">
+      Resume Guides
+    </span>
+
+    <h2>
+      Learn How To Build
+      Better Resumes
+    </h2>
+
+    <p>
+      Resume strategies, ATS tips and career advice
+      for students and professionals.
+    </p>
+
+  </div>
+
+
+  <div class="blog-preview-grid">
+
+    <!-- CARD 1 -->
+
+    <div class="blog-preview-card">
+
+      <div class="blog-preview-meta">
+        ATS Resume
+      </div>
+
+      <h3>
+        How To Create An ATS Friendly Resume
+      </h3>
+
+      <a href="blog.html">
+        Read Article →
+      </a>
+
+    </div>
+
+
+    <!-- CARD 2 -->
+
+    <div class="blog-preview-card">
+
+      <div class="blog-preview-meta">
+        Freshers
+      </div>
+
+      <h3>
+        Best Resume Tips For Freshers
+      </h3>
+
+      <a href="blog.html">
+        Read Article →
+      </a>
+
+    </div>
+
+
+    <!-- CARD 3 -->
+
+    <div class="blog-preview-card">
+
+      <div class="blog-preview-meta">
+        Career
+      </div>
+
+      <h3>
+        Resume Mistakes That Reduce Interview Chances
+      </h3>
+
+      <a href="blog.html">
+        Read Article →
+      </a>
+
+    </div>
+
+  </div>
+
+
+  <div class="blog-preview-footer">
+
+    <button class="secondary-btn"
+            onclick="window.location.href='blog.html'">
+
+      Visit Blog
+
+    </button>
+
+  </div>
+
+</section>
 
   <!-- FOOTER -->
   <footer class="footer">
