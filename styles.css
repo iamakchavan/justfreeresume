@@ -457,11 +457,12 @@ html {
   width: 210mm;
   min-height: 297mm;
   background: #fff;
-  padding: 22mm 18mm;
+  padding: 18mm;
   box-shadow: 0 20px 60px rgba(0,0,0,0.05);
   border-radius: 6px;
   overflow: hidden;
   line-height: 1.6;
+  box-sizing: border-box;
 }
 
 .resume-preview-live h1 {
@@ -727,8 +728,13 @@ html {
 }
 
 .preview-block,
-.preview-item {
+.preview-item,
+.sidebar-block {
+
+  break-inside: avoid;
+
   page-break-inside: avoid;
+
 }
 
 .skill-tag {
@@ -755,7 +761,12 @@ html {
     box-shadow: none;
     max-width: 100%;
   }
+  .resume-preview-live,
+  .resume-sidebar-template {
 
+  box-shadow: none !important;
+
+  }
 }
 
 /* ---------------button disabled state------------------ */
@@ -967,21 +978,15 @@ html {
 /* SIDEBAR RESUME TEMPLATE */
 
 .resume-sidebar-template {
-
   width: 210mm;
-
   min-height: 297mm;
-
   background: #fff;
-
   display: grid;
-
   grid-template-columns: 260px 1fr;
-
   overflow: hidden;
-
   box-shadow: 0 20px 60px rgba(0,0,0,0.05);
-
+  box-sizing: border-box;
+  padding: 18mm;
 }
 
 
@@ -1099,5 +1104,35 @@ html {
   padding-bottom: 8px;
 
   margin-bottom: 18px;
+
+}
+
+/* -------------------------------------------Protecting section header -----------*/
+/* PREVENT BAD PAGE BREAKS */
+
+.preview-block h3,
+.sidebar-block h3 {
+
+  break-after: avoid;
+
+  page-break-after: avoid;
+
+}
+
+/* PDF SAFE BLOCKS */
+
+.pdf-safe-block {
+
+  break-inside: avoid;
+
+  page-break-inside: avoid;
+
+}
+
+.sidebar-column {
+
+  break-inside: avoid;
+
+  page-break-inside: avoid;
 
 }

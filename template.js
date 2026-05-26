@@ -62,7 +62,7 @@ function renderMinimalTemplate(data) {
 
         ${data.experience.map(exp => `
 
-          <div class="preview-item">
+          <div class="preview-item pdf-safe-block pdf-safe-block">
 
             <h4>${exp.role}</h4>
 
@@ -89,7 +89,7 @@ function renderMinimalTemplate(data) {
 
         ${data.projects.map(project => `
 
-          <div class="preview-item">
+          <div class="preview-item pdf-safe-block">
 
             <h4>${project.title}</h4>
 
@@ -112,7 +112,7 @@ function renderMinimalTemplate(data) {
 
         ${data.education.map(edu => `
 
-          <div class="preview-item">
+          <div class="preview-item pdf-safe-block">
 
             <h4>${edu.degree}</h4>
 
@@ -152,7 +152,7 @@ function renderMinimalTemplate(data) {
 
         ${data.certifications.map(cert => `
 
-          <div class="preview-item">
+          <div class="preview-item pdf-safe-block">
             <p>${cert}</p>
           </div>
 
@@ -169,7 +169,7 @@ function renderMinimalTemplate(data) {
 
         ${data.languages.map(language => `
 
-          <div class="preview-item">
+          <div class="preview-item pdf-safe-block">
             <p>${language}</p>
           </div>
 
@@ -205,7 +205,7 @@ function renderSidebarTemplate(data) {
         </div>
 
 
-        <div class="sidebar-block">
+        <div class="sidebar-block pdf-safe-block">
 
           <h3>Contact</h3>
 
@@ -219,7 +219,7 @@ function renderSidebarTemplate(data) {
 
 
         ${data.skills.length ? `
-        <div class="sidebar-block">
+        <div class="sidebar-block pdf-safe-block">
 
           <h3>Skills</h3>
 
@@ -236,7 +236,7 @@ function renderSidebarTemplate(data) {
 
 
         ${data.languages.length ? `
-        <div class="sidebar-block">
+        <div class="sidebar-block pdf-safe-block">
 
           <h3>Languages</h3>
 
@@ -251,7 +251,7 @@ function renderSidebarTemplate(data) {
 
 
         ${data.certifications.length ? `
-        <div class="sidebar-block">
+        <div class="sidebar-block pdf-safe-block">
 
           <h3>Certifications</h3>
 
@@ -292,7 +292,7 @@ function renderSidebarTemplate(data) {
 
           ${data.experience.map(exp => `
 
-            <div class="preview-item">
+            <div class="preview-item pdf-safe-block">
 
               <h4>${exp.role}</h4>
 
@@ -319,7 +319,7 @@ function renderSidebarTemplate(data) {
 
           ${data.projects.map(project => `
 
-            <div class="preview-item">
+            <div class="preview-item pdf-safe-block">
 
               <h4>${project.title}</h4>
 
@@ -342,7 +342,7 @@ function renderSidebarTemplate(data) {
 
           ${data.education.map(edu => `
 
-            <div class="preview-item">
+            <div class="preview-item pdf-safe-block">
 
               <h4>${edu.degree}</h4>
 
@@ -415,27 +415,41 @@ downloadResumeBtn.addEventListener('click', async () => {
 
   const options = {
 
-    margin: 0,
+  margin: [8, 0, 5, 5],
 
-    filename: `${currentName}.pdf`,
+  filename: `${currentName}.pdf`,
 
-    image: {
-      type: 'jpeg',
-      quality: 1
-    },
+  image: {
+    type: 'jpeg',
+    quality: 1
+  },
 
-    html2canvas: {
-      scale: 2,
-      useCORS: true
-    },
+  html2canvas: {
+    scale: 2,
+    useCORS: true,
+    scrollY: 0
+  },
 
-    jsPDF: {
-      unit: 'mm',
-      format: 'a4',
-      orientation: 'portrait'
-    }
+  jsPDF: {
+    unit: 'mm',
+    format: 'a4',
+    orientation: 'portrait'
+  },
 
-  };
+  pagebreak: {
+
+  mode: ['css', 'legacy'],
+
+  avoid: [
+    '.preview-block',
+    '.preview-item',
+    '.sidebar-block',
+    '.pdf-safe-block'
+  ]
+
+}
+
+};
 
 
   html2pdf()
