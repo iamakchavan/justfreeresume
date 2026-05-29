@@ -43,6 +43,7 @@
       <a href="#templates">Templates</a>
       <a href="#about-preview">About</a>
       <a href="#blog-preview">Blog</a>
+      <a href="contact.html">Contact</a>
     </div>
 
     <button class="nav-btn" onclick="window.location.href='builder.html'">
@@ -66,15 +67,18 @@
       </h1>
 
       <p>
-        Create clean, minimalist and recruiter-friendly resumes
-        with premium templates and instant PDF downloads for FREE.
+       Create ATS-friendly, privacy-first resumes with five professional templates and instant PDF downloads — no sign-up required.
       </p>
 
       <div class="hero-buttons">
         <button class="primary-btn" onclick="window.location.href='builder.html'">
           Build Resume
         </button>
-        <button class="secondary-btn">View Templates</button>
+        <button class="secondary-btn" onclick="document.getElementById('templates').scrollIntoView({ behavior: 'smooth' });">
+
+  View Templates
+
+</button>
       </div>
     </div>
 
@@ -112,29 +116,28 @@
       <div class="feature-card">
         <h3>ATS Friendly</h3>
         <p>
-          Resume layouts optimized for modern recruitment systems.
+          Built with clean resume structures designed to work smoothly with modern Applicant Tracking Systems.
         </p>
       </div>
 
       <div class="feature-card">
         <h3>Modern Design</h3>
         <p>
-          Elegant black and white interface crafted with clean layouts,
-          modern typography and a premium minimalist experience.
+          Choose from ATS, Sidebar, Executive, Compact and Creative resume layouts tailored for different career paths.
         </p>
       </div>
 
       <div class="feature-card">
-        <h3>Instant PDF</h3>
+        <h3>Free PDF Downloads</h3>
         <p>
-          Download your resume instantly in high quality PDF format for FREE.
+          Generate professional PDF resumes instantly without subscriptions, watermarks or hidden fees.
         </p>
       </div>
 
       <div class="feature-card">
-        <h3>Easy Editing</h3>
+        <h3>Privacy First</h3>
         <p>
-          Update your details anytime and regenerate resumes instantly.
+          Your resume data stays inside your browser using local storage. No sign-up, cloud storage or tracking.
         </p>
       </div>
 
@@ -155,21 +158,112 @@
     <div class="template-grid">
 
       <div class="template-card">
-        <div class="template-preview"></div>
-        <h3>Classic Minimal</h3>
+        <div class="wireframe minimal-wireframe">
+
+        <div class="wf-name"></div>
+
+        <div class="wf-line long"></div>
+       <div class="wf-line medium"></div>
+
+        <div class="wf-section"></div>
+        <div class="wf-line long"></div>
+
+        <div class="wf-section"></div>
+        <div class="wf-line medium"></div>
+
+      </div>
+        <h3>Minimal ATS</h3>
       </div>
 
       <div class="template-card">
-        <div class="template-preview"></div>
-        <h3>Executive Pro</h3>
-      </div>
+        <div class="wireframe sidebar-wireframe">
 
-      <div class="template-card">
-        <div class="template-preview"></div>
-        <h3>Modern Mono</h3>
-      </div>
+    <div class="wf-sidebar"></div>
+
+    <div class="wf-main">
+
+      <div class="wf-name"></div>
+
+      <div class="wf-section"></div>
+      <div class="wf-line long"></div>
+
+      <div class="wf-section"></div>
+      <div class="wf-line medium"></div>
 
     </div>
+
+  </div>
+        <h3>Sidebar Modern</h3>
+      </div>
+
+      <div class="template-card">
+         <div class="wireframe executive-wireframe">
+
+    <div class="wf-header"></div>
+
+    <div class="wf-section"></div>
+    <div class="wf-line long"></div>
+
+    <div class="wf-section"></div>
+    <div class="wf-line medium"></div>
+
+  </div>
+
+  <h3>Executive Corporate</h3>
+
+      </div>
+
+  <div class="template-card">
+
+  <div class="wireframe compact-wireframe">
+
+    <div class="wf-name"></div>
+
+    <div class="wf-grid">
+
+      <div class="wf-block"></div>
+      <div class="wf-block"></div>
+
+      <div class="wf-block"></div>
+      <div class="wf-block"></div>
+
+    </div>
+
+  </div>
+
+  <h3>Compact ATS</h3>
+
+</div>
+
+
+
+
+<div class="template-card">
+
+  <div class="wireframe creative-wireframe">
+
+    <div class="creative-accent"></div>
+
+    <div class="wf-name"></div>
+
+    <div class="wf-section"></div>
+
+    <div class="wf-line long"></div>
+
+    <div class="wf-section"></div>
+
+    <div class="wf-line medium"></div>
+
+  </div>
+
+  <h3>Creative Clean</h3>
+
+</div>
+
+
+</div>
+
+
 
   </section>
 
