@@ -13,6 +13,26 @@ const templateType =
   params.get('type') || 'minimal';
 
 
+
+const templateTitles = {
+
+  minimal: 'Minimal ATS Resume',
+
+  sidebar: 'Sidebar Modern Resume',
+
+  executive: 'Executive Corporate Resume',
+
+  compact: 'Compact ATS Resume',
+
+  creative: 'Creative Clean Resume'
+
+};
+
+document.getElementById('templatePreviewTitle')
+  .innerText =
+    templateTitles[templateType] || 'Resume Preview';
+
+
 // ROOT CONTAINER
 
 const templateRenderer =
@@ -1001,6 +1021,16 @@ document
   .addEventListener('click', () => {
 
     window.location.href = 'builder.html';
+
+});
+
+// CUSTOMIZE BUTTON
+
+document
+  .getElementById('customizeResumeBtn')
+  .addEventListener('click', () => {
+
+    alert('Customization options are coming soon.........!');
 
 });
 
