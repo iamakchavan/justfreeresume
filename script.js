@@ -974,3 +974,29 @@ if(chooseTemplateBtn) {
   });
 
 }
+
+
+document
+  .querySelectorAll('.collapse-btn')
+  .forEach(btn => {
+
+    btn.addEventListener('click', () => {
+
+      const targetId =
+        btn.dataset.target;
+
+      const container =
+        document.getElementById(targetId);
+
+      if(!container) return;
+
+      container.classList.toggle('collapsed');
+
+      btn.textContent =
+        container.classList.contains('collapsed')
+          ? '▶'
+          : '▼';
+
+    });
+
+});
