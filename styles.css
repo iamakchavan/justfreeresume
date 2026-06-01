@@ -3138,3 +3138,23 @@ html {
 .contact-list li {
   margin-bottom: 10px;
 }
+
+.footer-legal-link {
+
+  display: inline-block;
+
+  margin-bottom: 12px;
+
+  color: #666;
+
+  text-decoration: none;
+
+  font-size: 0.95rem;
+
+}
+
+.footer-legal-link:hover {
+
+  color: #111;
+
+}
