@@ -1,5 +1,5 @@
 
-console.log("MyResume Initialized");
+console.log("JustFreeResume Initialized");
 
 
 // Smooth Button Scroll
