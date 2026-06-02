@@ -173,6 +173,17 @@ if(addEducationBtn) {
 
 addEducationBtn.addEventListener('click', () => {
 
+  const educationArrow =
+  document.querySelector(
+    '[data-target="educationContainer"]'
+  );
+
+  educationContainer.classList.remove('collapsed');
+
+  if(educationArrow) {
+    educationArrow.textContent = '▼';
+                     }
+
   const card = document.createElement('div');
   card.classList.add('dynamic-card');
 
@@ -263,6 +274,18 @@ const addExperienceBtn = document.getElementById('addExperienceBtn');
 if(addExperienceBtn) {
 
 addExperienceBtn.addEventListener('click', () => {
+  const experienceArrow =
+  document.querySelector(
+    '[data-target="experienceContainer"]'
+  );
+
+experienceContainer.classList.remove('collapsed');
+
+if(experienceArrow) {
+  experienceArrow.textContent = '▼';
+}
+
+
 
   const card = document.createElement('div');
   card.classList.add('dynamic-card');
@@ -398,6 +421,17 @@ if(addSkillBtn) {
 
 addSkillBtn.addEventListener('click', () => {
 
+  const skillsArrow =
+  document.querySelector(
+    '[data-target="skillsContainer"]'
+  );
+
+skillsContainer.classList.remove('collapsed');
+
+if(skillsArrow) {
+  skillsArrow.textContent = '▼';
+}
+
   const card = document.createElement('div');
 
   card.classList.add('dynamic-card');
@@ -491,6 +525,16 @@ function renderProjectsPreview() {
 if(addProjectBtn) {
 
 addProjectBtn.addEventListener('click', () => {
+  const projectsArrow =
+  document.querySelector(
+    '[data-target="projectsContainer"]'
+  );
+
+projectsContainer.classList.remove('collapsed');
+
+if(projectsArrow) {
+  projectsArrow.textContent = '▼';
+}
 
   const card = document.createElement('div');
 
@@ -576,6 +620,17 @@ if(addCertificationBtn) {
 
 addCertificationBtn.addEventListener('click', () => {
 
+  const certificationsArrow =
+  document.querySelector(
+    '[data-target="certificationsContainer"]'
+  );
+
+certificationsContainer.classList.remove('collapsed');
+
+if(certificationsArrow) {
+  certificationsArrow.textContent = '▼';
+}
+
   const card = document.createElement('div');
 
   card.classList.add('dynamic-card');
@@ -660,6 +715,17 @@ function renderLanguagesPreview() {
 if(addLanguageBtn) {
 
 addLanguageBtn.addEventListener('click', () => {
+
+  const languagesArrow =
+  document.querySelector(
+    '[data-target="languagesContainer"]'
+  );
+
+languagesContainer.classList.remove('collapsed');
+
+if(languagesArrow) {
+  languagesArrow.textContent = '▼';
+}
 
   const card = document.createElement('div');
 
