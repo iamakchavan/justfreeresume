@@ -987,6 +987,16 @@ html {
 /* --------------------------------------------------------Template -------------------------------------------*/
 
 /* TEMPLATE RENDER PAGE */
+.preview-item p,
+.executive-item p,
+.main-column p,
+.resume-preview-live p {
+
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  word-break: break-word;
+
+}
 
 .template-render-page {
 
@@ -1050,10 +1060,10 @@ html {
   background: #fff;
   display: flex;
   align-items: stretch;
-  overflow: hidden;
+  overflow: visible;
   box-shadow: 0 20px 60px rgba(0,0,0,0.05);
   box-sizing: border-box;
-  padding: 18mm;
+  padding: 10mm;
 }
 
 
@@ -1150,10 +1160,13 @@ html {
 
 .main-column {
 
-  padding: 40px;
+  padding: 24px;
 
   flex: 1;
 
+  min-width: 0;
+
+  overflow-wrap: break-word;
 }
 
 
@@ -1177,6 +1190,14 @@ html {
   padding-bottom: 8px;
 
   margin-bottom: 18px;
+
+}
+
+.main-column p {
+
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+  word-break: break-word;
 
 }
 
@@ -1404,16 +1425,30 @@ html {
 
 }
 
-/* PDF RENDER STABILITY */
+.resume-executive-template .pdf-safe-block {
 
+  break-inside: auto;
+
+  page-break-inside: auto;
+
+}
+
+.executive-section h3 {
+
+  break-after: avoid;
+
+  page-break-after: avoid;
+
+}
+
+/* PDF RENDER STABILITY */
 .resume-sidebar-template,
 .resume-executive-template,
 .resume-preview-live {
 
-  overflow: hidden;
+  overflow: visible;
 
 }
-
 
 /*---------------------------------Compact Preview Style---------------------------------*/
 

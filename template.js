@@ -1091,7 +1091,7 @@ if(templateType === 'creative') {
 
   const options = {
 
-  margin: [8, 0, 5, 5],
+  margin: [5, 1, 5, 5],
 
   filename: `${currentName}.pdf`,
 
@@ -1113,16 +1113,8 @@ if(templateType === 'creative') {
   },
 
   pagebreak: {
-
   mode: ['css', 'legacy'],
-
-  avoid: [
-    '.preview-block',
-    '.preview-item',
-    '.sidebar-block',
-    '.pdf-safe-block'
-  ]
-
+  avoid: ['.pdf-safe-block']
 }
 
 };
