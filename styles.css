@@ -484,7 +484,7 @@ html {
 .builder-section-title h2 {
 
   margin: 0;
-  line-height: 2;
+  line-height: 1.2;
 
 }
 
@@ -1150,7 +1150,7 @@ html {
 
 .main-column {
 
-  padding: 50px;
+  padding: 40px;
 
   flex: 1;
 
@@ -1478,7 +1478,7 @@ html {
 
   width: 794px;
 
-  min-height: 1123px;
+  min-height: auto;
 
   background: #fff;
 
@@ -1900,13 +1900,8 @@ html {
 /* GRID */
 
 .creative-grid {
-
-  display: grid;
-
-  grid-template-columns: 1fr 1fr;
-
+  display: flex;
   gap: 40px;
-
 }
 
 
