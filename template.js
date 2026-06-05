@@ -537,21 +537,19 @@ function renderExecutiveTemplate(data) {
       ` : ''}
 
 
-      ${data.certifications.length ? `
-      <div class="executive-section">
+${data.certifications.length ? `
+  <div class="executive-section pdf-safe-block">
 
-        <h3>Certifications</h3>
+    <h3>Certifications</h3>
 
-        ${data.certifications.map(cert => `
+    ${data.certifications.map(cert => `
+      <p>${cert}</p>
+    `).join('')}
 
-          <p>${cert}</p>
+  </div>
+` : ''}
 
-        `).join('')}
-
-      </div>
-      ` : ''}
-
-
+      
       ${data.languages.length ? `
       <div class="executive-section">
 

@@ -776,7 +776,11 @@ html {
   overflow: hidden;
 }
 
-.preview-block,
+.project-block {
+  break-inside: auto !important;
+  page-break-inside: auto !important;
+}
+
 .preview-item,
 .sidebar-block {
 
@@ -1449,7 +1453,10 @@ html {
   overflow: visible;
 
 }
-
+.resume-executive-template .pdf-safe-block {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
 /*---------------------------------Compact Preview Style---------------------------------*/
 
 /* COMPACT TEMPLATE PREVIEW */
@@ -1967,8 +1974,6 @@ html {
 
 /* CREATIVE TEMPLATE PDF FIX */
 
-.creative-grid,
-.creative-section,
 .creative-item {
 
   break-inside: avoid;
