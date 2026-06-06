@@ -3009,6 +3009,42 @@ html {
   color: #444;
 
 }
+@media (max-width: 768px) {
+
+  .article-hero {
+    padding: 40px 24px;
+  }
+
+  .article-hero-content h1 {
+    font-size: 3rem;
+    line-height: 1.05;
+    letter-spacing: -2px;
+  }
+
+}
+
+
+@media (max-width: 768px) {
+
+  .article-content-section {
+    padding: 0 24px 60px;
+  }
+
+  .article-content-container {
+    max-width: 100%;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  .article-content-container h2 {
+    font-size: 2rem;
+    line-height: 1.1;
+    margin-top: 50px;
+  }
+
+}
 
 
 /* HIGHLIGHT */
