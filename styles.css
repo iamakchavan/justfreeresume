@@ -190,6 +190,15 @@ html {
 
 }
 
+@media (max-width: 768px) {
+
+  .hero {
+    min-height: auto;
+    padding: 10px 24px;
+  }
+
+}
+
 .features,
 .templates,
 .pricing {
@@ -363,7 +372,13 @@ html {
   }
 
 }
+@media (max-width: 768px) {
 
+  .templates {
+    padding: 10px 24px;
+  }
+
+}
 /* ---------------------------------builder UI--------------------------------- */
 
 .builder-container {
