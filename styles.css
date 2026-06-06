@@ -2741,6 +2741,35 @@ html {
 
 }
 
+@media (max-width: 768px) {
+
+  .featured-blog-section {
+    padding: 20px 24px 60px;
+  }
+
+  .featured-blog-card {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 32px 24px;
+  }
+
+}
+@media (max-width: 768px) {
+
+  .featured-blog-preview {
+    display: none;
+  }
+
+}
+@media (max-width: 768px) {
+
+  .featured-blog-left h2 {
+    font-size: 2.2rem;
+    line-height: 1.1;
+  }
+
+}
+
 
 
 /* BLOG GRID */
